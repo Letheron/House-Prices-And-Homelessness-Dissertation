@@ -1,0 +1,1654 @@
+{smcl}
+{com}{sf}{ul off}{txt}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}/Users/robertpilling/Desktop/Diss/Log file.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res} 9 Apr 2024, 12:11:50
+
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow
+{res}{text}(7 vars, 65 obs)
+
+{com}. regress housepriceindexSA Homelesstotal MinimumWage Interestrate Population NumberofhousesbuiltEngland
+{err}variable {bf}housepriceindexSA{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. regress HousePriceIndexSA Homelesstotal MinimumWage Interestrate Population Numberofhousesbui
+{err}no observations
+{txt}{search r(2000), local:r(2000);}
+
+{com}. > ltEngland
+{bf}{err}>{sf} is not a valid command name
+{txt}{search r(199), local:r(199);}
+
+{com}. 
+. regress HousePriceIndexSA Homelesstotal MinimumWage Interestrate Population NumberofhousesbuiltEngland
+{err}no observations
+{txt}{search r(2000), local:r(2000);}
+
+{com}. 
+. 
+. use "/Users/robertpilling/Desktop/Econ Degree/Econ Year 2/Econometrics/Summative/Project2023.dta", clear
+
+. exit
+{smcl}
+{com}{sf}{ul off}{txt}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}/Users/robertpilling/Desktop/Diss/Log file.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res} 9 Apr 2024, 12:23:27
+
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(10 vars, 62 obs)
+
+{com}. regress Homelesstotal HousePriceIndexSA
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(1, 60)        = {res}   156.33
+{txt}       Model {c |} {res} 6.9690e+09         1  6.9690e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 2.6747e+09        60  44578971.4   {txt}R-squared       ={res}    0.7226
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7180
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 6676.7
+
+{txt}{hline 18}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Homelesstotal{col 19}{c |} Coefficient{col 31}  Std. err.{col 43}      t{col 51}   P>|t|{col 59}     [95% con{col 72}f. interval]
+{hline 18}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+HousePriceIndexSA {c |}{col 19}{res}{space 2} 487.5883{col 31}{space 2} 38.99711{col 42}{space 1}   12.50{col 51}{space 3}0.000{col 59}{space 4} 409.5824{col 72}{space 3} 565.5941
+{txt}{space 12}_cons {c |}{col 19}{res}{space 2} 3848.407{col 31}{space 2} 4334.559{col 42}{space 1}    0.89{col 51}{space 3}0.378{col 59}{space 4}-4822.002{col 72}{space 3} 12518.82
+{txt}{hline 18}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. pwcorr Homelesstotal HousePriceIndexSA
+
+             {txt}{c |} Homele~l HouseP~A
+{hline 13}{c +}{hline 18}
+Homelessto~l {c |} {res}  1.0000 
+{txt}HousePrice~A {c |} {res}  0.8501   1.0000 
+
+{com}.  pwcorr Homelesstotal HousePriceIndexSA MinimumWage Interestrate Population NumberofhousesbuiltEngland
+
+             {txt}{c |} Homele~l HouseP~A Minimu~e Intere~e Popula~n Number~d
+{hline 13}{c +}{hline 54}
+Homelessto~l {c |} {res}  1.0000 
+{txt}HousePrice~A {c |} {res}  0.8501   1.0000 
+ {txt}MinimumWage {c |} {res}  0.8861   0.9618   1.0000 
+{txt}Interestrate {c |} {res}  0.0728   0.2773   0.3755   1.0000 
+  {txt}Population {c |} {res}  1.0000   1.0000   1.0000  -1.0000   1.0000 
+{txt}Numberofho~d {c |} {res}  0.5855   0.6597   0.5920   0.0686   1.0000   1.0000 
+
+{com}. pwcorr Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland
+
+             {txt}{c |} Homele~l HouseP~A Minimu~e Intere~e Number~d
+{hline 13}{c +}{hline 45}
+Homelessto~l {c |} {res}  1.0000 
+{txt}HousePrice~A {c |} {res}  0.8501   1.0000 
+ {txt}MinimumWage {c |} {res}  0.8861   0.9618   1.0000 
+{txt}Interestrate {c |} {res}  0.0728   0.2773   0.3755   1.0000 
+{txt}Numberofho~d {c |} {res}  0.5855   0.6597   0.5920   0.0686   1.0000 
+
+{com}. pwcorr Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland, star(0.05)
+
+             {txt}{c |} Homele~l HouseP~A Minimu~e Intere~e Number~d
+{hline 13}{c +}{hline 45}
+Homelessto~l {c |} {res}  1.0000 
+{txt}HousePrice~A {c |} {res}  0.8501*  1.0000 
+ {txt}MinimumWage {c |} {res}  0.8861*  0.9618*  1.0000 
+{txt}Interestrate {c |} {res}  0.0728   0.2773*  0.3755*  1.0000 
+{txt}Numberofho~d {c |} {res}  0.5855*  0.6597*  0.5920*  0.0686   1.0000 
+
+{com}. log close
+      {txt}name:  {res}<unnamed>
+       {txt}log:  {res}/Users/robertpilling/Desktop/Diss/Log file.smcl
+  {txt}log type:  {res}smcl
+ {txt}closed on:  {res} 9 Apr 2024, 12:29:31
+{txt}{.-}
+{smcl}
+{txt}{sf}{ul off}{smcl}
+{com}{sf}{ul off}{txt}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}/Users/robertpilling/Desktop/Diss/Log file.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res} 9 Apr 2024, 14:34:02
+
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow
+{res}{text}(10 vars, 62 obs)
+
+{com}. pwcorr Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland
+
+             {txt}{c |} Homele~l HouseP~A Minimu~e Intere~e Number~d
+{hline 13}{c +}{hline 45}
+Homelessto~l {c |} {res}  1.0000 
+{txt}HousePrice~A {c |} {res}  0.8501   1.0000 
+ {txt}MinimumWage {c |} {res}  0.8861   0.9618   1.0000 
+{txt}Interestrate {c |} {res}  0.0728   0.2773   0.3755   1.0000 
+{txt}Numberofho~d {c |} {res}  0.5855   0.6597   0.5920   0.0686   1.0000 
+
+{com}. pwcorr Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland, star(0.05)
+
+             {txt}{c |} Homele~l HouseP~A Minimu~e Intere~e Number~d
+{hline 13}{c +}{hline 45}
+Homelessto~l {c |} {res}  1.0000 
+{txt}HousePrice~A {c |} {res}  0.8501*  1.0000 
+ {txt}MinimumWage {c |} {res}  0.8861*  0.9618*  1.0000 
+{txt}Interestrate {c |} {res}  0.0728   0.2773*  0.3755*  1.0000 
+{txt}Numberofho~d {c |} {res}  0.5855*  0.6597*  0.5920*  0.0686   1.0000 
+
+{com}. regress Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(4, 57)        = {res}   103.69
+{txt}       Model {c |} {res} 8.4786e+09         4  2.1196e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 1.1652e+09        57  20441634.8   {txt}R-squared       ={res}    0.8792
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8707
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 4521.2
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}             Homelesstotal{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2} -292.592{col 40}{space 2} 110.0768{col 51}{space 1}   -2.66{col 60}{space 3}0.010{col 68}{space 4} -513.017{col 81}{space 3}  -72.167
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2} 15150.58{col 40}{space 2} 1951.524{col 51}{space 1}    7.76{col 60}{space 3}0.000{col 68}{space 4} 11242.72{col 81}{space 3} 19058.44
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-3322.008{col 40}{space 2} 520.3563{col 51}{space 1}   -6.38{col 60}{space 3}0.000{col 68}{space 4}-4364.003{col 81}{space 3}-2280.012
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2}  .106831{col 40}{space 2} .0790272{col 51}{space 1}    1.35{col 60}{space 3}0.182{col 68}{space 4}-.0514182{col 81}{space 3} .2650803
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-19558.81{col 40}{space 2} 4093.779{col 51}{space 1}   -4.78{col 60}{space 3}0.000{col 68}{space 4}-27756.46{col 81}{space 3}-11361.16
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. regress Homelesstotal HousePriceIndexSA
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(1, 60)        = {res}   156.33
+{txt}       Model {c |} {res} 6.9690e+09         1  6.9690e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 2.6747e+09        60  44578971.4   {txt}R-squared       ={res}    0.7226
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7180
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 6676.7
+
+{txt}{hline 18}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Homelesstotal{col 19}{c |} Coefficient{col 31}  Std. err.{col 43}      t{col 51}   P>|t|{col 59}     [95% con{col 72}f. interval]
+{hline 18}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+HousePriceIndexSA {c |}{col 19}{res}{space 2} 487.5883{col 31}{space 2} 38.99711{col 42}{space 1}   12.50{col 51}{space 3}0.000{col 59}{space 4} 409.5824{col 72}{space 3} 565.5941
+{txt}{space 12}_cons {c |}{col 19}{res}{space 2} 3848.407{col 31}{space 2} 4334.559{col 42}{space 1}    0.89{col 51}{space 3}0.378{col 59}{space 4}-4822.002{col 72}{space 3} 12518.82
+{txt}{hline 18}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. summarize regress Homelesstotal HousePriceIndexSA, detail
+{err}variable {bf}regress{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. summarize Homelesstotal HousePriceIndexSA
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+Homelessto~l {c |}{res}         62     56997.1    12573.56      24520      81840
+{txt}HousePrice~A {c |}{res}         62    109.0032    21.92137   79.46157      150.8
+
+{com}. summarize Homelesstotal HousePriceIndexSA, detail
+
+                      {txt}Homeless (total)
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}    24520          24520
+{txt} 5%    {res}    34910          31020
+{txt}10%    {res}    40800          32910       {txt}Obs         {res}         62
+{txt}25%    {res}    50725          34910       {txt}Sum of wgt. {res}         62
+
+{txt}50%    {res}    55200                      {txt}Mean          {res}  56997.1
+                        {txt}Largest       Std. dev.     {res} 12573.56
+{txt}75%    {res}    68520          76060
+{txt}90%    {res}    73820          76460       {txt}Variance      {res} 1.58e+08
+{txt}95%    {res}    76060          78460       {txt}Skewness      {res}-.1534395
+{txt}99%    {res}    81840          81840       {txt}Kurtosis      {res} 2.684876
+
+                   {txt}House Price (Index SA)
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res} 79.46157       79.46157
+{txt} 5%    {res} 82.79207        80.2333
+{txt}10%    {res}  85.5633       81.26409       {txt}Obs         {res}         62
+{txt}25%    {res} 87.19686       82.79207       {txt}Sum of wgt. {res}         62
+
+{txt}50%    {res} 108.9326                      {txt}Mean          {res} 109.0032
+                        {txt}Largest       Std. dev.     {res} 21.92137
+{txt}75%    {res} 121.1926          148.1
+{txt}90%    {res}   144.26          148.3       {txt}Variance      {res} 480.5465
+{txt}95%    {res}    148.1          150.8       {txt}Skewness      {res}  .416358
+{txt}99%    {res}    150.8          150.8       {txt}Kurtosis      {res} 1.956733
+
+{com}. graph use "/Users/robertpilling/Desktop/Diss/Graph.gph"
+{res}
+{com}. graph export "/Users/robertpilling/Desktop/Diss/Graph.png", as(png) name("Graph")
+{txt}{p 0 4 2}
+file {bf}
+/Users/robertpilling/Desktop/Diss/Graph.png{rm}
+saved as
+PNG
+format
+{p_end}
+
+{com}. gmm
+{txt}{search r(301), local:r(301);}
+
+{com}. gmm help
+{err}must specify {bf:parameters()} or {bf:nparameters()}
+{txt}{search r(198), local:r(198);}
+
+{com}. tsset
+{err}time variable not set, use {bf:tsset varname ...}
+{txt}{search r(111), local:r(111);}
+
+{com}. tsset Homelesstotal
+{res}{err}repeated time values in sample
+{txt}{search r(451), local:r(451);}
+
+{com}. tsset Year
+{err}string variables not allowed in varlist;
+{bf}Year{sf} is a string variable
+{txt}{search r(109), local:r(109);}
+
+{com}. pwcorr Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland
+
+             {txt}{c |} Homele~l HouseP~A Minimu~e Intere~e Number~d
+{hline 13}{c +}{hline 45}
+Homelessto~l {c |} {res}  1.0000 
+{txt}HousePrice~A {c |} {res}  0.8501   1.0000 
+ {txt}MinimumWage {c |} {res}  0.8861   0.9618   1.0000 
+{txt}Interestrate {c |} {res}  0.0728   0.2773   0.3755   1.0000 
+{txt}Numberofho~d {c |} {res}  0.5855   0.6597   0.5920   0.0686   1.0000 
+
+{com}. reg Homelesstotal HousePriceIndexSA
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(1, 60)        = {res}   156.33
+{txt}       Model {c |} {res} 6.9690e+09         1  6.9690e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 2.6747e+09        60  44578971.4   {txt}R-squared       ={res}    0.7226
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7180
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 6676.7
+
+{txt}{hline 18}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Homelesstotal{col 19}{c |} Coefficient{col 31}  Std. err.{col 43}      t{col 51}   P>|t|{col 59}     [95% con{col 72}f. interval]
+{hline 18}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+HousePriceIndexSA {c |}{col 19}{res}{space 2} 487.5883{col 31}{space 2} 38.99711{col 42}{space 1}   12.50{col 51}{space 3}0.000{col 59}{space 4} 409.5824{col 72}{space 3} 565.5941
+{txt}{space 12}_cons {c |}{col 19}{res}{space 2} 3848.407{col 31}{space 2} 4334.559{col 42}{space 1}    0.89{col 51}{space 3}0.378{col 59}{space 4}-4822.002{col 72}{space 3} 12518.82
+{txt}{hline 18}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. reg Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(4, 57)        = {res}   103.69
+{txt}       Model {c |} {res} 8.4786e+09         4  2.1196e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 1.1652e+09        57  20441634.8   {txt}R-squared       ={res}    0.8792
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8707
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 4521.2
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}             Homelesstotal{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2} -292.592{col 40}{space 2} 110.0768{col 51}{space 1}   -2.66{col 60}{space 3}0.010{col 68}{space 4} -513.017{col 81}{space 3}  -72.167
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2} 15150.58{col 40}{space 2} 1951.524{col 51}{space 1}    7.76{col 60}{space 3}0.000{col 68}{space 4} 11242.72{col 81}{space 3} 19058.44
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-3322.008{col 40}{space 2} 520.3563{col 51}{space 1}   -6.38{col 60}{space 3}0.000{col 68}{space 4}-4364.003{col 81}{space 3}-2280.012
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2}  .106831{col 40}{space 2} .0790272{col 51}{space 1}    1.35{col 60}{space 3}0.182{col 68}{space 4}-.0514182{col 81}{space 3} .2650803
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-19558.81{col 40}{space 2} 4093.779{col 51}{space 1}   -4.78{col 60}{space 3}0.000{col 68}{space 4}-27756.46{col 81}{space 3}-11361.16
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. 
+. reg Homelesstotal HousePriceIndexSA MinimumWage  NumberofhousesbuiltEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(3, 58)        = {res}    73.97
+{txt}       Model {c |} {res} 7.6455e+09         3  2.5485e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 1.9983e+09        58  34453583.9   {txt}R-squared       ={res}    0.7928
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7821
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 5869.7
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}             Homelesstotal{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2}-98.56781{col 40}{space 2} 137.3527{col 51}{space 1}   -0.72{col 60}{space 3}0.476{col 68}{space 4}-373.5092{col 81}{space 3} 176.3736
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2} 10236.27{col 40}{space 2} 2328.147{col 51}{space 1}    4.40{col 60}{space 3}0.000{col 68}{space 4} 5575.975{col 81}{space 3} 14896.56
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .1479981{col 40}{space 2} .1022552{col 51}{space 1}    1.45{col 60}{space 3}0.153{col 68}{space 4}-.0566879{col 81}{space 3} .3526841
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-10216.93{col 40}{space 2} 4963.635{col 51}{space 1}   -2.06{col 60}{space 3}0.044{col 68}{space 4}-20152.72{col 81}{space 3}-281.1301
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. 
+. Homelesstotal HousePriceIndexSA MinimumWage Interestrate 
+{err}command {bf}Homelesstotal{sf} is unrecognized
+{txt}{search r(199), local:r(199);}
+
+{com}. 
+. 
+. reg Homelesstotal HousePriceIndexSA MinimumWage Interestrate 
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(3, 58)        = {res}   135.71
+{txt}       Model {c |} {res} 8.4412e+09         3  2.8137e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 1.2025e+09        58  20733257.3   {txt}R-squared       ={res}    0.8753
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8689
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 4553.4
+
+{txt}{hline 18}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Homelesstotal{col 19}{c |} Coefficient{col 31}  Std. err.{col 43}      t{col 51}   P>|t|{col 59}     [95% con{col 72}f. interval]
+{hline 18}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+HousePriceIndexSA {c |}{col 19}{res}{space 2}-237.5646{col 31}{space 2} 103.0007{col 42}{space 1}   -2.31{col 51}{space 3}0.025{col 59}{space 4}-443.7429{col 72}{space 3}-31.38625
+{txt}{space 6}MinimumWage {c |}{col 19}{res}{space 2} 14735.46{col 31}{space 2}  1940.91{col 42}{space 1}    7.59{col 51}{space 3}0.000{col 59}{space 4}  10850.3{col 72}{space 3} 18620.61
+{txt}{space 5}Interestrate {c |}{col 19}{res}{space 2}-3379.405{col 31}{space 2} 522.3074{col 42}{space 1}   -6.47{col 51}{space 3}0.000{col 59}{space 4}-4424.917{col 72}{space 3}-2333.894
+{txt}{space 12}_cons {c |}{col 19}{res}{space 2}-18840.85{col 31}{space 2} 4088.033{col 42}{space 1}   -4.61{col 51}{space 3}0.000{col 59}{space 4}-27023.94{col 72}{space 3}-10657.76
+{txt}{hline 18}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. 
+. reg Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(4, 57)        = {res}   103.69
+{txt}       Model {c |} {res} 8.4786e+09         4  2.1196e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 1.1652e+09        57  20441634.8   {txt}R-squared       ={res}    0.8792
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8707
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 4521.2
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}             Homelesstotal{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2} -292.592{col 40}{space 2} 110.0768{col 51}{space 1}   -2.66{col 60}{space 3}0.010{col 68}{space 4} -513.017{col 81}{space 3}  -72.167
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2} 15150.58{col 40}{space 2} 1951.524{col 51}{space 1}    7.76{col 60}{space 3}0.000{col 68}{space 4} 11242.72{col 81}{space 3} 19058.44
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-3322.008{col 40}{space 2} 520.3563{col 51}{space 1}   -6.38{col 60}{space 3}0.000{col 68}{space 4}-4364.003{col 81}{space 3}-2280.012
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2}  .106831{col 40}{space 2} .0790272{col 51}{space 1}    1.35{col 60}{space 3}0.182{col 68}{space 4}-.0514182{col 81}{space 3} .2650803
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-19558.81{col 40}{space 2} 4093.779{col 51}{space 1}   -4.78{col 60}{space 3}0.000{col 68}{space 4}-27756.46{col 81}{space 3}-11361.16
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. 
+. reg  HousePriceIndexSA Homelesstotal MinimumWage Interestrate NumberofhousesbuiltEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(4, 57)        = {res}   264.04
+{txt}       Model {c |} {res} 27812.3562         4  6953.08904   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 1500.98301        57  26.3330353   {txt}R-squared       ={res}    0.9488
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.9452
+{txt}       Total {c |} {res} 29313.3392        61  480.546544   {txt}Root MSE        =   {res} 5.1316
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}         HousePriceIndexSA{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 13}Homelesstotal {c |}{col 28}{res}{space 2}-.0003769{col 40}{space 2} .0001418{col 51}{space 1}   -2.66{col 60}{space 3}0.010{col 68}{space 4}-.0006609{col 81}{space 3} -.000093
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2} 20.56882{col 40}{space 2} 1.634412{col 51}{space 1}   12.58{col 60}{space 3}0.000{col 68}{space 4} 17.29597{col 81}{space 3} 23.84168
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-2.413354{col 40}{space 2} .7042989{col 51}{space 1}   -3.43{col 60}{space 3}0.001{col 68}{space 4}-3.823688{col 81}{space 3}-1.003019
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0002765{col 40}{space 2} .0000834{col 51}{space 1}    3.31{col 60}{space 3}0.002{col 68}{space 4} .0001094{col 81}{space 3} .0004436
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-23.22985{col 40}{space 2} 4.557144{col 51}{space 1}   -5.10{col 60}{space 3}0.000{col 68}{space 4}-32.35537{col 81}{space 3}-14.10433
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. 
+. reg Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(4, 57)        = {res}   103.69
+{txt}       Model {c |} {res} 8.4786e+09         4  2.1196e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 1.1652e+09        57  20441634.8   {txt}R-squared       ={res}    0.8792
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8707
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 4521.2
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}             Homelesstotal{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2} -292.592{col 40}{space 2} 110.0768{col 51}{space 1}   -2.66{col 60}{space 3}0.010{col 68}{space 4} -513.017{col 81}{space 3}  -72.167
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2} 15150.58{col 40}{space 2} 1951.524{col 51}{space 1}    7.76{col 60}{space 3}0.000{col 68}{space 4} 11242.72{col 81}{space 3} 19058.44
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-3322.008{col 40}{space 2} 520.3563{col 51}{space 1}   -6.38{col 60}{space 3}0.000{col 68}{space 4}-4364.003{col 81}{space 3}-2280.012
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2}  .106831{col 40}{space 2} .0790272{col 51}{space 1}    1.35{col 60}{space 3}0.182{col 68}{space 4}-.0514182{col 81}{space 3} .2650803
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-19558.81{col 40}{space 2} 4093.779{col 51}{space 1}   -4.78{col 60}{space 3}0.000{col 68}{space 4}-27756.46{col 81}{space 3}-11361.16
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. 
+. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(10 vars, 62 obs)
+
+{com}. reg Homelesstotal HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(5, 56)        = {res}   116.30
+{txt}       Model {c |} {res} 8.7966e+09         5  1.7593e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  847110776        56  15126978.1   {txt}R-squared       ={res}    0.9122
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.9043
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 3889.3
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}             Homelesstotal{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2} -587.995{col 40}{space 2} 114.5287{col 51}{space 1}   -5.13{col 60}{space 3}0.000{col 68}{space 4}-817.4235{col 81}{space 3}-358.5666
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2} 17712.36{col 40}{space 2} 1769.295{col 51}{space 1}   10.01{col 60}{space 3}0.000{col 68}{space 4} 14168.04{col 81}{space 3} 21256.69
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-3721.255{col 40}{space 2} 456.0192{col 51}{space 1}   -8.16{col 60}{space 3}0.000{col 68}{space 4}-4634.772{col 81}{space 3}-2807.739
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2}-.0118298{col 40}{space 2} .0727409{col 51}{space 1}   -0.16{col 60}{space 3}0.871{col 68}{space 4}-.1575472{col 81}{space 3} .1338877
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2} .1363377{col 40}{space 2} .0297328{col 51}{space 1}    4.59{col 60}{space 3}0.000{col 68}{space 4} .0767758{col 81}{space 3} .1958997
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} -71273.7{col 40}{space 2} 11815.12{col 51}{space 1}   -6.03{col 60}{space 3}0.000{col 68}{space 4}-94942.24{col 81}{space 3}-47605.17
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. reg Homelesstotal HousePriceIndexSA MinimumWage Interestrate RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(4, 57)        = {res}   147.90
+{txt}       Model {c |} {res} 8.7962e+09         4  2.1991e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  847510858        57  14868611.5   {txt}R-squared       ={res}    0.9121
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.9060
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res}   3856
+
+{txt}{hline 18}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Homelesstotal{col 19}{c |} Coefficient{col 31}  Std. err.{col 43}      t{col 51}   P>|t|{col 59}     [95% con{col 72}f. interval]
+{hline 18}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+HousePriceIndexSA {c |}{col 19}{res}{space 2}-589.5901{col 31}{space 2} 113.1293{col 42}{space 1}   -5.21{col 51}{space 3}0.000{col 59}{space 4}-816.1275{col 72}{space 3}-363.0526
+{txt}{space 6}MinimumWage {c |}{col 19}{res}{space 2} 17720.19{col 31}{space 2} 1753.471{col 42}{space 1}   10.11{col 51}{space 3}0.000{col 59}{space 4} 14208.93{col 72}{space 3} 21231.45
+{txt}{space 5}Interestrate {c |}{col 19}{res}{space 2}-3710.666{col 31}{space 2} 447.4759{col 42}{space 1}   -8.29{col 51}{space 3}0.000{col 59}{space 4}-4606.721{col 72}{space 3}-2814.611
+{txt}{space 6}RGDPEngland {c |}{col 19}{res}{space 2} .1346175{col 31}{space 2} .0275494{col 42}{space 1}    4.89{col 51}{space 3}0.000{col 59}{space 4} .0794509{col 72}{space 3} .1897842
+{txt}{space 12}_cons {c |}{col 19}{res}{space 2}-70690.64{col 31}{space 2} 11161.47{col 42}{space 1}   -6.33{col 51}{space 3}0.000{col 59}{space 4}-93041.11{col 72}{space 3}-48340.18
+{txt}{hline 18}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(10 vars, 72 obs)
+
+{com}. reg Homelessrolling5yearaverage HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    60.28
+{txt}       Model {c |} {res} 2.2584e+09         4   564591344   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  346520484        37  9365418.49   {txt}R-squared       ={res}    0.8670
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8526
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3060.3
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2}  446.845{col 40}{space 2} 122.2756{col 51}{space 1}    3.65{col 60}{space 3}0.001{col 68}{space 4} 199.0911{col 81}{space 3} 694.5989
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2} 647.6256{col 40}{space 2} 2394.116{col 51}{space 1}    0.27{col 60}{space 3}0.788{col 68}{space 4}-4203.315{col 81}{space 3} 5498.566
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-7107.742{col 40}{space 2} 2777.063{col 51}{space 1}   -2.56{col 60}{space 3}0.015{col 68}{space 4}-12734.61{col 81}{space 3}-1480.877
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0062681{col 40}{space 2} .0929995{col 51}{space 1}    0.07{col 60}{space 3}0.947{col 68}{space 4}-.1821667{col 81}{space 3} .1947029
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} 8353.036{col 40}{space 2} 7012.832{col 51}{space 1}    1.19{col 60}{space 3}0.241{col 68}{space 4}-5856.312{col 81}{space 3} 22562.38
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. reg Homelessrolling5yearaverage HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(5, 36)        = {res}    47.68
+{txt}       Model {c |} {res} 2.2632e+09         5   452633596   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  341717880        36  9492163.33   {txt}R-squared       ={res}    0.8688
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8506
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3080.9
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2}  517.337{col 40}{space 2} 158.0346{col 51}{space 1}    3.27{col 60}{space 3}0.002{col 68}{space 4}  196.828{col 81}{space 3} 837.8459
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2}-113.4747{col 40}{space 2} 2637.096{col 51}{space 1}   -0.04{col 60}{space 3}0.966{col 68}{space 4}-5461.753{col 81}{space 3} 5234.804
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-5533.751{col 40}{space 2} 3565.534{col 51}{space 1}   -1.55{col 60}{space 3}0.129{col 68}{space 4}-12764.99{col 81}{space 3} 1697.487
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0488848{col 40}{space 2} .1111556{col 51}{space 1}    0.44{col 60}{space 3}0.663{col 68}{space 4}-.1765492{col 81}{space 3} .2743189
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2}-.0286876{col 40}{space 2}  .040331{col 51}{space 1}   -0.71{col 60}{space 3}0.481{col 68}{space 4}-.1104826{col 81}{space 3} .0531074
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} 18696.93{col 40}{space 2} 16165.37{col 51}{space 1}    1.16{col 60}{space 3}0.255{col 68}{space 4}-14087.96{col 81}{space 3} 51481.82
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/London Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(3 vars, 18 obs)
+
+{com}. reg LondonHomeless LondonIndexHouse
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        18
+{txt}{hline 13}{c +}{hline 34}   F(1, 16)        = {res}     2.06
+{txt}       Model {c |} {res} 1613605.85         1  1613605.85   {txt}Prob > F        ={res}    0.1706
+{txt}    Residual {c |} {res} 12542221.9        16  783888.871   {txt}R-squared       ={res}    0.1140
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.0586
+{txt}       Total {c |} {res} 14155827.8        17  832695.752   {txt}Root MSE        =   {res} 885.37
+
+{txt}{hline 17}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}  LondonHomeless{col 18}{c |} Coefficient{col 30}  Std. err.{col 42}      t{col 50}   P>|t|{col 58}     [95% con{col 71}f. interval]
+{hline 17}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+LondonIndexHouse {c |}{col 18}{res}{space 2} 60.48126{col 30}{space 2} 42.15503{col 41}{space 1}    1.43{col 50}{space 3}0.171{col 58}{space 4} -28.8834{col 71}{space 3} 149.8459
+{txt}{space 11}_cons {c |}{col 18}{res}{space 2} 6722.354{col 30}{space 2} 5267.504{col 41}{space 1}    1.28{col 50}{space 3}0.220{col 58}{space 4}-4444.255{col 71}{space 3} 17888.96
+{txt}{hline 17}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/London Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(7 vars, 18 obs)
+
+{com}. reg LondonHomeless LondonIndexHouse D E F G
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        18
+{txt}{hline 13}{c +}{hline 34}   F(5, 12)        = {res}    10.95
+{txt}       Model {c |} {res} 11611636.6         5  2322327.33   {txt}Prob > F        ={res}    0.0004
+{txt}    Residual {c |} {res} 2544191.14        12  212015.929   {txt}R-squared       ={res}    0.8203
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7454
+{txt}       Total {c |} {res} 14155827.8        17  832695.752   {txt}Root MSE        =   {res} 460.45
+
+{txt}{hline 17}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}  LondonHomeless{col 18}{c |} Coefficient{col 30}  Std. err.{col 42}      t{col 50}   P>|t|{col 58}     [95% con{col 71}f. interval]
+{hline 17}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+LondonIndexHouse {c |}{col 18}{res}{space 2}-62.11763{col 30}{space 2} 41.89072{col 41}{space 1}   -1.48{col 50}{space 3}0.164{col 58}{space 4}-153.3897{col 71}{space 3}  29.1544
+{txt}{space 15}D {c |}{col 18}{res}{space 2} 346.2813{col 30}{space 2} 430.2069{col 41}{space 1}    0.80{col 50}{space 3}0.437{col 58}{space 4} -591.059{col 71}{space 3} 1283.622
+{txt}{space 15}E {c |}{col 18}{res}{space 2} 398.7219{col 30}{space 2} 160.2866{col 41}{space 1}    2.49{col 50}{space 3}0.029{col 58}{space 4} 49.48749{col 71}{space 3} 747.9563
+{txt}{space 15}F {c |}{col 18}{res}{space 2} .0022526{col 30}{space 2} .0106388{col 41}{space 1}    0.21{col 50}{space 3}0.836{col 58}{space 4}-.0209273{col 71}{space 3} .0254326
+{txt}{space 15}G {c |}{col 18}{res}{space 2}-.0001548{col 30}{space 2} .0044439{col 41}{space 1}   -0.03{col 50}{space 3}0.973{col 58}{space 4}-.0098372{col 71}{space 3} .0095277
+{txt}{space 11}_cons {c |}{col 18}{res}{space 2} 18446.39{col 30}{space 2} 3567.872{col 41}{space 1}    5.17{col 50}{space 3}0.000{col 58}{space 4} 10672.67{col 71}{space 3} 26220.12
+{txt}{hline 17}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/London Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(7 vars, 18 obs)
+
+{com}. reg LondonHomeless LondonIndexHouse MinimumWage Interestrate RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        18
+{txt}{hline 13}{c +}{hline 34}   F(4, 13)        = {res}    14.77
+{txt}       Model {c |} {res} 11602131.4         4  2900532.84   {txt}Prob > F        ={res}    0.0001
+{txt}    Residual {c |} {res}  2553696.4        13  196438.185   {txt}R-squared       ={res}    0.8196
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7641
+{txt}       Total {c |} {res} 14155827.8        17  832695.752   {txt}Root MSE        =   {res} 443.21
+
+{txt}{hline 17}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}  LondonHomeless{col 18}{c |} Coefficient{col 30}  Std. err.{col 42}      t{col 50}   P>|t|{col 58}     [95% con{col 71}f. interval]
+{hline 17}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+LondonIndexHouse {c |}{col 18}{res}{space 2}-62.68438{col 30}{space 2} 40.24001{col 41}{space 1}   -1.56{col 50}{space 3}0.143{col 58}{space 4}-149.6176{col 71}{space 3} 24.24888
+{txt}{space 5}MinimumWage {c |}{col 18}{res}{space 2} 369.3457{col 30}{space 2} 400.6067{col 41}{space 1}    0.92{col 50}{space 3}0.373{col 58}{space 4}-496.1125{col 71}{space 3} 1234.804
+{txt}{space 4}Interestrate {c |}{col 18}{res}{space 2}  388.837{col 30}{space 2} 147.5966{col 41}{space 1}    2.63{col 50}{space 3}0.021{col 58}{space 4} 69.97397{col 71}{space 3}    707.7
+{txt}{space 5}RGDPEngland {c |}{col 18}{res}{space 2}  .000224{col 30}{space 2} .0039156{col 41}{space 1}    0.06{col 50}{space 3}0.955{col 58}{space 4}-.0082352{col 71}{space 3} .0086832
+{txt}{space 11}_cons {c |}{col 18}{res}{space 2}    18215{col 30}{space 2} 3269.238{col 41}{space 1}    5.57{col 50}{space 3}0.000{col 58}{space 4} 11152.24{col 71}{space 3} 25277.76
+{txt}{hline 17}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(10 vars, 72 obs)
+
+{com}. sysuse auto
+{err}no; dataset in memory has changed since last saved
+{txt}{search r(4), local:r(4);}
+
+{com}. vif
+{err}variable {bf}LondonIndexHouse{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. reg Homelessrolling5yearaverage HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(5, 36)        = {res}    47.68
+{txt}       Model {c |} {res} 2.2632e+09         5   452633596   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  341717880        36  9492163.33   {txt}R-squared       ={res}    0.8688
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8506
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3080.9
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2}  517.337{col 40}{space 2} 158.0346{col 51}{space 1}    3.27{col 60}{space 3}0.002{col 68}{space 4}  196.828{col 81}{space 3} 837.8459
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2}-113.4747{col 40}{space 2} 2637.096{col 51}{space 1}   -0.04{col 60}{space 3}0.966{col 68}{space 4}-5461.753{col 81}{space 3} 5234.804
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-5533.751{col 40}{space 2} 3565.534{col 51}{space 1}   -1.55{col 60}{space 3}0.129{col 68}{space 4}-12764.99{col 81}{space 3} 1697.487
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0488848{col 40}{space 2} .1111556{col 51}{space 1}    0.44{col 60}{space 3}0.663{col 68}{space 4}-.1765492{col 81}{space 3} .2743189
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2}-.0286876{col 40}{space 2}  .040331{col 51}{space 1}   -0.71{col 60}{space 3}0.481{col 68}{space 4}-.1104826{col 81}{space 3} .0531074
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} 18696.93{col 40}{space 2} 16165.37{col 51}{space 1}    1.16{col 60}{space 3}0.255{col 68}{space 4}-14087.96{col 81}{space 3} 51481.82
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. vif
+
+{txt}    Variable {c |}       VIF       1/VIF  
+{hline 13}{c +}{hline 22}
+HousePrice~A {c |} {res}    23.52    0.042509
+{txt}{space 1}MinimumWage {c |} {res}    13.96    0.071639
+{txt}{space 1}RGDPEngland {c |} {res}     6.92    0.144572
+{txt}Numberofho~d {c |} {res}     2.73    0.366934
+{txt}Interestrate {c |} {res}     1.78    0.561792
+{txt}{hline 13}{c +}{hline 22}
+    Mean VIF {c |} {res}     9.78
+
+{com}. corr Homelessrolling5yearaverage HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland RGDPEngland
+{txt}(obs=42)
+
+             {c |} Homele~e HouseP~A Minimu~e Intere~e Number~d RGDPEn~d
+{hline 13}{c +}{hline 54}
+Homelessro~e {c |}{res}   1.0000
+{txt}HousePrice~A {c |}{res}   0.9173   1.0000
+ {txt}MinimumWage {c |}{res}   0.8810   0.9459   1.0000
+{txt}Interestrate {c |}{res}  -0.3479  -0.2098  -0.2494   1.0000
+{txt}Numberofho~d {c |}{res}   0.5220   0.5980   0.4554   0.0243   1.0000
+ {txt}RGDPEngland {c |}{res}   0.6037   0.7475   0.5930   0.2241   0.7750   1.0000
+
+
+{com}. generate Year = tq(2008q2)
+{err}variable {bf}Year{sf} already defined
+{txt}{search r(110), local:r(110);}
+
+{com}. redefine Year = tq(2008q2)
+{err}command {bf}redefine{sf} is unrecognized
+{txt}{search r(199), local:r(199);}
+
+{com}. generate time = tq(2008q2)
+
+. br year
+{err}variable {bf}year{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. br Year
+
+. format Year %tq
+{err}string %fmt required for string variables
+{txt}{search r(120), local:r(120);}
+
+{com}. generate time = tq(2008q2) + _n-1
+{err}variable {bf}time{sf} already defined
+{txt}{search r(110), local:r(110);}
+
+{com}. 
+. 
+. redefine time = tq(2008q2) + _n-1
+{err}command {bf}redefine{sf} is unrecognized
+{txt}{search r(199), local:r(199);}
+
+{com}. format time = tq(2008q2) + _n-1
+{err}=exp not allowed
+{txt}{search r(101), local:r(101);}
+
+{com}. tsset
+{err}time variable not set, use {bf:tsset varname ...}
+{txt}{search r(111), local:r(111);}
+
+{com}. tsset Year, quarterly
+{err}string variables not allowed in varlist;
+{bf}Year{sf} is a string variable
+{txt}{search r(109), local:r(109);}
+
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(10 vars, 72 obs)
+
+{com}. generate time = tq(2008q2) + _n-1
+
+. br time
+
+. format time %tq
+
+. br time
+
+. twoway (line HousePriceIndexSA time, sort)
+{res}
+{com}. twoway (line HousePriceIndexSA time, sort) (line MinimumWage time, sort yaxis(2))
+{res}
+{com}. twoway (line HousePriceIndexSA time, sort) (line MinimumWage time, sort yaxis(2))
+{res}
+{com}. twoway (line HousePriceIndexSA time, sort) (line MinimumWage time, sort yaxis(2))
+{res}
+{com}. twoway (line HousePriceIndexSA Homelesstotal, sort)
+{res}
+{com}. twoway (scatter HousePriceIndexSA Homelessrolling5yearaverage, sort)
+{res}
+{com}. twoway (scatter HousePriceIndexSA Homelesstotal, sort)
+{res}
+{com}. 
+. twoway (scatter HousePriceIndexSA Homelesstotal, sort)
+{res}
+{com}. twoway (scatter HousePriceIndexSA Homelessrolling5yearaverage, sort)
+{res}
+{com}. twoway (scatter HousePriceIndexSA Homelessrolling5yearaverage)
+{res}
+{com}. graph twoway (lfitci HousePriceIndexSA Homelessrolling5yearaverage) (scatter HousePriceIndexSA Homelessrolling5yearaverage)
+{res}
+{com}. graph twoway (lfitci HousePriceIndexSA Homelessrolling5yearaverage) (scatter HousePriceIndexSA Homelessrolling5yearaverage)
+{res}
+{com}. 
+. 
+. pca
+{err}last estimates not found
+{txt}{search r(301), local:r(301);}
+
+{com}. pca Homelessrolling5yearaverage HousePriceIndexSA MinimumWage Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}Principal components/correlation{col 50}Number of obs    = {res}        42
+{col 50}{txt}Number of comp.  = {res}         6
+{col 50}{txt}Trace            {col 67}=  {res}        6
+{col 5}{txt}Rotation: (unrotated = principal){col 50}Rho              = {res}    1.0000
+
+{txt}{col 5}{hline 13}{c TT}{hline 60}
+{col 5}   Component {c |}   Eigenvalue   Difference         Proportion   Cumulative
+{col 5}{hline 13}{c +}{hline 60}
+{col 5}{ralign 12:Comp1} {c |}{res}      3.86684      2.55466             0.6445       0.6445
+{txt}{col 5}{ralign 12:Comp2} {c |}{res}      1.31218      .764807             0.2187       0.8632
+{txt}{col 5}{ralign 12:Comp3} {c |}{res}      .547374      .404698             0.0912       0.9544
+{txt}{col 5}{ralign 12:Comp4} {c |}{res}      .142676     .0341233             0.0238       0.9782
+{txt}{col 5}{ralign 12:Comp5} {c |}{res}      .108553     .0861785             0.0181       0.9963
+{txt}{col 5}{ralign 12:Comp6} {c |}{res}     .0223742            .             0.0037       1.0000
+{txt}{col 5}{hline 13}{c BT}{hline 60}
+
+Principal components (eigenvectors) 
+
+{space 4}{hline 13}{c  TT}{hline 10}{hline 10}{hline 10}{hline 10}
+{space 4}{space 0}{ralign 12:Variable}{space 1}{c |}{space 1}{ralign 8:Comp1}{space 1}{space 1}{ralign 8:Comp2}{space 1}{space 1}{ralign 8:Comp3}{space 1}{space 1}{ralign 8:Comp4}{space 1}
+{space 4}{hline 13}{c   +}{hline 10}{hline 10}{hline 10}{hline 10}
+{space 4}{space 0}{ralign 12:Homelessro~e}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4679}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.2248}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1483}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1216}}}{space 1}
+{space 4}{space 0}{ralign 12:HousePrice~A}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4956}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0757}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.2101}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0583}}}{space 1}
+{space 4}{space 0}{ralign 12:MinimumWage}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4613}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.1845}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.3932}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.2919}}}{space 1}
+{space 4}{space 0}{ralign 12:Interestrate}{space 1}{c |}{space 1}{ralign 8:{res:{sf: -0.0975}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.7829}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.5121}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.3035}}}{space 1}
+{space 4}{space 0}{ralign 12:Numberofho~d}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.3736}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.3357}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.7130}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.4850}}}{space 1}
+{space 4}{space 0}{ralign 12:RGDPEngland}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4166}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.4290}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0926}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.7545}}}{space 1}
+{space 4}{hline 13}{c  BT}{hline 10}{hline 10}{hline 10}{hline 10}
+
+{space 4}{hline 13}{c  TT}{hline 10}{hline 10}{c  TT}{hline 13}
+{space 4}{space 0}{ralign 12:Variable}{space 1}{c |}{space 1}{ralign 8:Comp5}{space 1}{space 1}{ralign 8:Comp6}{space 1}{c |}{space 1}{ralign 11:Unexplained}{space 1}
+{space 4}{hline 13}{c   +}{hline 10}{hline 10}{c   +}{hline 13}
+{space 4}{space 0}{ralign 12:Homelessro~e}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.8159}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1673}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:HousePrice~A}{space 1}{c |}{space 1}{ralign 8:{res:{sf: -0.1663}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.8207}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:MinimumWage}{space 1}{c |}{space 1}{ralign 8:{res:{sf: -0.5293}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.4828}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:Interestrate}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.1437}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0507}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:Numberofho~d}{space 1}{c |}{space 1}{ralign 8:{res:{sf: -0.0625}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0097}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:RGDPEngland}{space 1}{c |}{space 1}{ralign 8:{res:{sf: -0.0428}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.2506}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{hline 13}{c  BT}{hline 10}{hline 10}{c  BT}{hline 13}
+
+{com}. screeplot
+{res}
+{com}. predict pc1 pc2, score
+{txt}(4 components skipped)
+
+Scoring coefficients 
+{col 5}sum of squares(column-loading) = 1
+
+{space 4}{hline 13}{c  TT}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}
+{space 4}{space 0}{ralign 12:Variable}{space 1}{c |}{space 1}{ralign 8:Comp1}{space 1}{space 1}{ralign 8:Comp2}{space 1}{space 1}{ralign 8:Comp3}{space 1}{space 1}{ralign 8:Comp4}{space 1}{space 1}{ralign 8:Comp5}{space 1}{space 1}{ralign 8:Comp6}{space 1}
+{space 4}{hline 13}{c   +}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}
+{space 4}{space 0}{ralign 12:Homelessro~e}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4679}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.2248}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1483}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1216}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.8159}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1673}}}{space 1}
+{space 4}{space 0}{ralign 12:HousePrice~A}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4956}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0757}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.2101}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0583}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.1663}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.8207}}}{space 1}
+{space 4}{space 0}{ralign 12:MinimumWage}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4613}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.1845}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.3932}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.2919}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.5293}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.4828}}}{space 1}
+{space 4}{space 0}{ralign 12:Interestrate}{space 1}{c |}{space 1}{ralign 8:{res:{sf: -0.0975}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.7829}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.5121}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.3035}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1437}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0507}}}{space 1}
+{space 4}{space 0}{ralign 12:Numberofho~d}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.3736}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.3357}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.7130}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.4850}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0625}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0097}}}{space 1}
+{space 4}{space 0}{ralign 12:RGDPEngland}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4166}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.4290}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0926}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.7545}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0428}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.2506}}}{space 1}
+{space 4}{hline 13}{c  BT}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}
+
+{com}. regress pc1 pc2
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(1, 40)        = {res}     0.00
+{txt}       Model {c |} {res} 2.8422e-14         1  2.8422e-14   {txt}Prob > F        ={res}    1.0000
+{txt}    Residual {c |} {res} 158.540538        40  3.96351344   {txt}R-squared       ={res}    0.0000
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}   -0.0250
+{txt}       Total {c |} {res} 158.540538        41  3.86684238   {txt}Root MSE        =   {res} 1.9909
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}         pc1{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      t{col 46}   P>|t|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}pc2 {c |}{col 14}{res}{space 2} 7.93e-09{col 26}{space 2}  .271426{col 37}{space 1}    0.00{col 46}{space 3}1.000{col 54}{space 4}-.5485724{col 67}{space 3} .5485724
+{txt}{space 7}_cons {c |}{col 14}{res}{space 2} 4.26e-09{col 26}{space 2}  .307196{col 37}{space 1}    0.00{col 46}{space 3}1.000{col 54}{space 4}-.6208662{col 67}{space 3} .6208662
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. graph scatter pc1 pc2
+{err}{p 0 4 2}
+scattergraph_g.new  pc1 pc2: class member function not found
+{p_end}
+{txt}{search r(4023), local:r(4023);}
+
+{com}. graph scatter (pc1 pc2)
+{err}{p 0 4 2}
+scattergraph_g.new  (pc1 pc2): class member function not found
+{p_end}
+{txt}{search r(4023), local:r(4023);}
+
+{com}. graph twoway (scatter pc1 pc2)
+{res}
+{com}. regress Homelessrolling5yearaverage HousePriceIndexSA Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    61.26
+{txt}       Model {c |} {res} 2.2632e+09         4   565787601   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  341735456        37  9236093.39   {txt}R-squared       ={res}    0.8688
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8546
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3039.1
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2} 511.0607{col 40}{space 2}  60.0079{col 51}{space 1}    8.52{col 60}{space 3}0.000{col 68}{space 4} 389.4732{col 81}{space 3} 632.6483
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-5562.565{col 40}{space 2} 3454.529{col 51}{space 1}   -1.61{col 60}{space 3}0.116{col 68}{space 4}-12562.11{col 81}{space 3} 1436.977
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0493321{col 40}{space 2} .1091656{col 51}{space 1}    0.45{col 60}{space 3}0.654{col 68}{space 4}-.1718585{col 81}{space 3} .2705227
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2}-.0279835{col 40}{space 2} .0363612{col 51}{space 1}   -0.77{col 60}{space 3}0.446{col 68}{space 4}-.1016583{col 81}{space 3} .0456914
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} 18213.92{col 40}{space 2} 11474.85{col 51}{space 1}    1.59{col 60}{space 3}0.121{col 68}{space 4}-5036.339{col 81}{space 3} 41464.19
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. vif Homelessrolling5yearaverage HousePriceIndexSA Interestrate NumberofhousesbuiltEngland RGDPEngland
+{err}varlist not allowed
+{txt}{search r(101), local:r(101);}
+
+{com}. vif
+
+{txt}    Variable {c |}       VIF       1/VIF  
+{hline 13}{c +}{hline 22}
+{space 1}RGDPEngland {c |} {res}     5.78    0.173064
+{txt}HousePrice~A {c |} {res}     3.49    0.286872
+{txt}Numberofho~d {c |} {res}     2.70    0.370171
+{txt}Interestrate {c |} {res}     1.72    0.582331
+{txt}{hline 13}{c +}{hline 22}
+    Mean VIF {c |} {res}     3.42
+
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(10 vars, 72 obs)
+
+{com}. graph twoway (lfitci HousePriceIndexSA Homelessrolling5yearaverage) (scatter HousePriceIndexSA Homelessrolling5yearaverage)
+{res}
+{com}. 
+. 
+. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(10 vars, 72 obs)
+
+{com}. graph twoway (lfitci HousePriceIndexSA Homelessrolling5yearaverage) (scatter HousePriceIndexSA Homelessrolling5yearaverage)
+{res}
+{com}. 
+. 
+. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(10 vars, 72 obs)
+
+{com}. corr Homelessrolling5yearaverage HousePriceIndexSA Interestrate NumberofhousesbuiltEngland RGDPEngland
+{txt}(obs=42)
+
+             {c |} Homele~e HouseP~A Intere~e Number~d RGDPEn~d
+{hline 13}{c +}{hline 45}
+Homelessro~e {c |}{res}   1.0000
+{txt}HousePrice~A {c |}{res}   0.9173   1.0000
+{txt}Interestrate {c |}{res}  -0.3479  -0.2098   1.0000
+{txt}Numberofho~d {c |}{res}   0.5220   0.5980   0.0243   1.0000
+ {txt}RGDPEngland {c |}{res}   0.6037   0.7475   0.2241   0.7750   1.0000
+
+
+{com}. corr Homelessrolling5yearaverage HousePriceIndexSA Interestrate NumberofhousesbuiltEngland RGDPEngland, star 
+{err}option {bf:star} not allowed
+{txt}{search r(198), local:r(198);}
+
+{com}. regress  Homelessrolling5yearaverage HousePriceIndexSA Interestrate NumberofhousesbuiltEngland RGDPEngland, star
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    61.26
+{txt}       Model {c |} {res} 2.2632e+09         4   565787601   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  341735456        37  9236093.39   {txt}R-squared       ={res}    0.8688
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8546
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3039.1
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2} 511.0607{col 40}{space 2}  60.0079{col 51}{space 1}    8.52{col 60}{space 3}0.000{col 68}{space 4} 389.4732{col 81}{space 3} 632.6483
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-5562.565{col 40}{space 2} 3454.529{col 51}{space 1}   -1.61{col 60}{space 3}0.116{col 68}{space 4}-12562.11{col 81}{space 3} 1436.977
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0493321{col 40}{space 2} .1091656{col 51}{space 1}    0.45{col 60}{space 3}0.654{col 68}{space 4}-.1718585{col 81}{space 3} .2705227
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2}-.0279835{col 40}{space 2} .0363612{col 51}{space 1}   -0.77{col 60}{space 3}0.446{col 68}{space 4}-.1016583{col 81}{space 3} .0456914
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} 18213.92{col 40}{space 2} 11474.85{col 51}{space 1}    1.59{col 60}{space 3}0.121{col 68}{space 4}-5036.339{col 81}{space 3} 41464.19
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. regress Homelessrolling5yearaverage HousePriceIndexSA Interestrate NumberofhousesbuiltEngland RGDPEngland, star (.05, .01, .001)
+{err}option {bf:star()} incorrectly specified
+{txt}{search r(198), local:r(198);}
+
+{com}. regress Homelessrolling5yearaverage HousePriceIndexSA Interestrate NumberofhousesbuiltEngland RGDPEngland, stars (0.05, 0.01, 0.001)
+{err}option {bf:stars()} not allowed
+{txt}{search r(198), local:r(198);}
+
+{com}. 
+. reg Homelessrolling5yearaverage HousePriceIndexSA Interestrate NumberofhousesbuiltEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(3, 38)        = {res}    82.36
+{txt}       Model {c |} {res} 2.2577e+09         3   752560023   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  347205790        38  9136994.48   {txt}R-squared       ={res}    0.8667
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8562
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3022.7
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}HousePriceIndexSA {c |}{col 28}{res}{space 2}  477.903{col 40}{space 2} 41.54452{col 51}{space 1}   11.50{col 60}{space 3}0.000{col 68}{space 4} 393.8005{col 81}{space 3} 562.0055
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-7174.838{col 40}{space 2} 2732.025{col 51}{space 1}   -2.63{col 60}{space 3}0.012{col 68}{space 4}-12705.53{col 81}{space 3}-1644.143
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2}-.0039343{col 40}{space 2} .0839653{col 51}{space 1}   -0.05{col 60}{space 3}0.963{col 68}{space 4}-.1739131{col 81}{space 3} .1660445
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}  9918.29{col 40}{space 2} 3913.422{col 51}{space 1}    2.53{col 60}{space 3}0.016{col 68}{space 4} 1995.981{col 81}{space 3}  17840.6
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. reg Homelessrolling5yearaverage HousePriceIndexSA
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(1, 40)        = {res}   212.24
+{txt}       Model {c |} {res} 2.1918e+09         1  2.1918e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  413077582        40  10326939.6   {txt}R-squared       ={res}    0.8414
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8375
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3213.6
+
+{txt}{hline 18}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling~e{col 19}{c |} Coefficient{col 31}  Std. err.{col 43}      t{col 51}   P>|t|{col 59}     [95% con{col 72}f. interval]
+{hline 18}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+HousePriceIndexSA {c |}{col 19}{res}{space 2} 495.1191{col 31}{space 2} 33.98554{col 42}{space 1}   14.57{col 51}{space 3}0.000{col 59}{space 4} 426.4318{col 72}{space 3} 563.8065
+{txt}{space 12}_cons {c |}{col 19}{res}{space 2}  4661.42{col 31}{space 2} 3601.595{col 42}{space 1}    1.29{col 51}{space 3}0.203{col 59}{space 4}-2617.676{col 72}{space 3} 11940.52
+{txt}{hline 18}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. import excel "/Users/robertpilling/Desktop/Diss/Diss Data.xlsx", sheet("Sheet1") firstrow clear
+{res}{text}(10 vars, 72 obs)
+
+{com}. reg Homelessrolling5yearaverage HousePrice
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(1, 40)        = {res}   211.82
+{txt}       Model {c |} {res} 2.1911e+09         1  2.1911e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  413762389        40  10344059.7   {txt}R-squared       ={res}    0.8412
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8372
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3216.2
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessro~e{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      t{col 46}   P>|t|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 2}HousePrice {c |}{col 14}{res}{space 2} .2440634{col 26}{space 2} .0167693{col 37}{space 1}   14.55{col 46}{space 3}0.000{col 54}{space 4} .2101714{col 67}{space 3} .2779554
+{txt}{space 7}_cons {c |}{col 14}{res}{space 2} 4661.047{col 26}{space 2} 3605.158{col 37}{space 1}    1.29{col 46}{space 3}0.203{col 54}{space 4}-2625.248{col 67}{space 3} 11947.34
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. reg Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    61.11
+{txt}       Model {c |} {res} 2.2624e+09         4   565609684   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  342447122        37  9255327.61   {txt}R-squared       ={res}    0.8685
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8543
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3042.3
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 16}HousePrice {c |}{col 28}{res}{space 2} .2518411{col 40}{space 2} .0296173{col 51}{space 1}    8.50{col 60}{space 3}0.000{col 68}{space 4} .1918308{col 81}{space 3} .3118513
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2} -5578.79{col 40}{space 2} 3457.639{col 51}{space 1}   -1.61{col 60}{space 3}0.115{col 68}{space 4}-12584.63{col 81}{space 3} 1427.052
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0482705{col 40}{space 2} .1092648{col 51}{space 1}    0.44{col 60}{space 3}0.661{col 68}{space 4}-.1731211{col 81}{space 3} .2696621
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2} -.027712{col 40}{space 2} .0363861{col 51}{space 1}   -0.76{col 60}{space 3}0.451{col 68}{space 4}-.1014373{col 81}{space 3} .0460133
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} 18135.52{col 40}{space 2} 11483.73{col 51}{space 1}    1.58{col 60}{space 3}0.123{col 68}{space 4}-5132.717{col 81}{space 3} 41403.76
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. Homelesstotal HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+{err}command {bf}Homelesstotal{sf} is unrecognized
+{txt}{search r(199), local:r(199);}
+
+{com}. reg Homelesstotal HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(4, 57)        = {res}    43.90
+{txt}       Model {c |} {res} 7.2807e+09         4  1.8202e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 2.3631e+09        57  41457234.1   {txt}R-squared       ={res}    0.7550
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7378
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 6438.7
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}             Homelesstotal{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 16}HousePrice {c |}{col 28}{res}{space 2} .2282684{col 40}{space 2} .0373798{col 51}{space 1}    6.11{col 60}{space 3}0.000{col 68}{space 4} .1534166{col 81}{space 3} .3031203
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-1768.139{col 40}{space 2}  682.388{col 51}{space 1}   -2.59{col 60}{space 3}0.012{col 68}{space 4}-3134.597{col 81}{space 3}  -401.68
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2}-.0318452{col 40}{space 2} .1203815{col 51}{space 1}   -0.26{col 60}{space 3}0.792{col 68}{space 4}-.2729051{col 81}{space 3} .2092147
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2} .0423177{col 40}{space 2}  .046707{col 51}{space 1}    0.91{col 60}{space 3}0.369{col 68}{space 4}-.0512114{col 81}{space 3} .1358469
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-12538.39{col 40}{space 2} 16978.75{col 51}{space 1}   -0.74{col 60}{space 3}0.463{col 68}{space 4}-46537.74{col 81}{space 3} 21460.96
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. reg Homelessrolling5yearaverage HousePrice MinimumWage Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(5, 36)        = {res}    47.57
+{txt}       Model {c |} {res} 2.2625e+09         5   452490152   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  342435098        36  9512086.04   {txt}R-squared       ={res}    0.8685
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8503
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3084.2
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 16}HousePrice {c |}{col 28}{res}{space 2} .2544033{col 40}{space 2} .0780716{col 51}{space 1}    3.26{col 60}{space 3}0.002{col 68}{space 4} .0960668{col 81}{space 3} .4127399
+{txt}{space 15}MinimumWage {c |}{col 28}{res}{space 2}-93.94438{col 40}{space 2}   2642.3{col 51}{space 1}   -0.04{col 60}{space 3}0.972{col 68}{space 4}-5452.778{col 81}{space 3} 5264.889
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2}-5554.978{col 40}{space 2}  3568.68{col 51}{space 1}   -1.56{col 60}{space 3}0.128{col 68}{space 4} -12792.6{col 81}{space 3} 1682.641
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0478902{col 40}{space 2} .1112852{col 51}{space 1}    0.43{col 60}{space 3}0.670{col 68}{space 4}-.1778067{col 81}{space 3} .2735871
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2}-.0282938{col 40}{space 2} .0403538{col 51}{space 1}   -0.70{col 60}{space 3}0.488{col 68}{space 4} -.110135{col 81}{space 3} .0535474
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} 18534.94{col 40}{space 2} 16178.37{col 51}{space 1}    1.15{col 60}{space 3}0.259{col 68}{space 4}-14276.32{col 81}{space 3} 51346.21
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. vif
+
+{txt}    Variable {c |}       VIF       1/VIF  
+{hline 13}{c +}{hline 22}
+{space 2}HousePrice {c |} {res}    23.57    0.042426
+{txt}{space 1}MinimumWage {c |} {res}    13.98    0.071507
+{txt}{space 1}RGDPEngland {c |} {res}     6.91    0.144712
+{txt}Numberofho~d {c |} {res}     2.73    0.366849
+{txt}Interestrate {c |} {res}     1.78    0.561979
+{txt}{hline 13}{c +}{hline 22}
+    Mean VIF {c |} {res}     9.79
+
+{com}. reg Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    61.11
+{txt}       Model {c |} {res} 2.2624e+09         4   565609684   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  342447122        37  9255327.61   {txt}R-squared       ={res}    0.8685
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8543
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3042.3
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 16}HousePrice {c |}{col 28}{res}{space 2} .2518411{col 40}{space 2} .0296173{col 51}{space 1}    8.50{col 60}{space 3}0.000{col 68}{space 4} .1918308{col 81}{space 3} .3118513
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2} -5578.79{col 40}{space 2} 3457.639{col 51}{space 1}   -1.61{col 60}{space 3}0.115{col 68}{space 4}-12584.63{col 81}{space 3} 1427.052
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0482705{col 40}{space 2} .1092648{col 51}{space 1}    0.44{col 60}{space 3}0.661{col 68}{space 4}-.1731211{col 81}{space 3} .2696621
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2} -.027712{col 40}{space 2} .0363861{col 51}{space 1}   -0.76{col 60}{space 3}0.451{col 68}{space 4}-.1014373{col 81}{space 3} .0460133
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} 18135.52{col 40}{space 2} 11483.73{col 51}{space 1}    1.58{col 60}{space 3}0.123{col 68}{space 4}-5132.717{col 81}{space 3} 41403.76
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. vif
+
+{txt}    Variable {c |}       VIF       1/VIF  
+{hline 13}{c +}{hline 22}
+{space 1}RGDPEngland {c |} {res}     5.77    0.173187
+{txt}{space 2}HousePrice {c |} {res}     3.49    0.286840
+{txt}Numberofho~d {c |} {res}     2.70    0.370269
+{txt}Interestrate {c |} {res}     1.72    0.582495
+{txt}{hline 13}{c +}{hline 22}
+    Mean VIF {c |} {res}     3.42
+
+{com}. sum
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{space 8}Year {c |}{res}          0
+{txt}Homelessto~l {c |}{res}         62     56997.1    12573.56      24520      81840
+{txt}HousePrice~A {c |}{res}         62    109.0032    21.92137   79.46157      150.8
+{txt}{space 1}MinimumWage {c |}{res}         62     7.11371    1.205954       5.73      10.18
+{txt}Interestrate {c |}{res}         62    .9145161    1.276149         .1       5.25
+{txt}{hline 13}{c +}{hline 57}
+{space 2}HousePrice {c |}{res}         62    221126.5    44465.13   161192.2     305899
+{txt}Numberofho~d {c |}{res}         62     34732.9    9995.772      16420      72460
+{txt}{space 1}RGDPEngland {c |}{res}         62    514733.4     37686.6     434718     569687
+{txt}Homelessro~e {c |}{res}         42    56631.67    7970.809      40735      73725
+{txt}{space 11}J {c |}{res}          0
+
+{com}. skew
+{err}command {bf}skew{sf} is unrecognized
+{txt}{search r(199), local:r(199);}
+
+{com}. HousePrice skew
+{err}command {bf}HousePrice{sf} is unrecognized
+{txt}{search r(199), local:r(199);}
+
+{com}. sum HousePrice
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{space 2}HousePrice {c |}{res}         62    221126.5    44465.13   161192.2     305899
+
+{com}. sum HousePrice detail
+{err}variable {bf}detail{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. sum HousePrice skew
+{err}variable {bf}skew{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. detail HousePrice
+{err}command {bf}detail{sf} is unrecognized
+{txt}{search r(199), local:r(199);}
+
+{com}. sum detail HousePrice
+{err}variable {bf}detail{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. sum HousePrice, detail
+
+                         {txt}House Price
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res} 161192.2       161192.2
+{txt} 5%    {res} 167948.3       162757.7
+{txt}10%    {res} 173569.9       164848.7       {txt}Obs         {res}         62
+{txt}25%    {res} 176883.7       167948.3       {txt}Sum of wgt. {res}         62
+
+{txt}50%    {res}   220976                      {txt}Mean          {res} 221126.5
+                        {txt}Largest       Std. dev.     {res} 44465.13
+{txt}75%    {res}   245846         300378
+{txt}90%    {res} 292639.6         300819       {txt}Variance      {res} 1.98e+09
+{txt}95%    {res}   300378         305892       {txt}Skewness      {res} .4159419
+{txt}99%    {res}   305899         305899       {txt}Kurtosis      {res}  1.95681
+
+{com}. sum Homelessrolling5yearaverage, detail
+
+              {txt}Homeless (rolling 5 year average)
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}    40735          40735
+{txt} 5%    {res}    44930          43985
+{txt}10%    {res}    46850          44930       {txt}Obs         {res}         42
+{txt}25%    {res}    50300          45930       {txt}Sum of wgt. {res}         42
+
+{txt}50%    {res}    58440                      {txt}Mean          {res} 56631.67
+                        {txt}Largest       Std. dev.     {res} 7970.809
+{txt}75%    {res}    62970          66095
+{txt}90%    {res}    65830          69175       {txt}Variance      {res} 6.35e+07
+{txt}95%    {res}    69175          69250       {txt}Skewness      {res} .0003683
+{txt}99%    {res}    73725          73725       {txt}Kurtosis      {res}  2.05941
+
+{com}. sum Homelesstotal, detail
+
+                      {txt}Homeless (total)
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}    24520          24520
+{txt} 5%    {res}    34910          31020
+{txt}10%    {res}    40800          32910       {txt}Obs         {res}         62
+{txt}25%    {res}    50725          34910       {txt}Sum of wgt. {res}         62
+
+{txt}50%    {res}    55200                      {txt}Mean          {res}  56997.1
+                        {txt}Largest       Std. dev.     {res} 12573.56
+{txt}75%    {res}    68520          76060
+{txt}90%    {res}    73820          76460       {txt}Variance      {res} 1.58e+08
+{txt}95%    {res}    76060          78460       {txt}Skewness      {res}-.1534395
+{txt}99%    {res}    81840          81840       {txt}Kurtosis      {res} 2.684876
+
+{com}. sum NumberofhousesbuiltEngland, detail
+
+               {txt}Number of houses built England
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}    16420          16420
+{txt} 5%    {res}    20630          17330
+{txt}10%    {res}    22000          17690       {txt}Obs         {res}         62
+{txt}25%    {res}    27770          20630       {txt}Sum of wgt. {res}         62
+
+{txt}50%    {res}    35585                      {txt}Mean          {res}  34732.9
+                        {txt}Largest       Std. dev.     {res} 9995.772
+{txt}75%    {res}    41080          47800
+{txt}90%    {res}    46400          48060       {txt}Variance      {res} 9.99e+07
+{txt}95%    {res}    47800          54650       {txt}Skewness      {res} .6625755
+{txt}99%    {res}    72460          72460       {txt}Kurtosis      {res} 4.789794
+
+{com}. sum
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{space 8}Year {c |}{res}          0
+{txt}Homelessto~l {c |}{res}         62     56997.1    12573.56      24520      81840
+{txt}HousePrice~A {c |}{res}         62    109.0032    21.92137   79.46157      150.8
+{txt}{space 1}MinimumWage {c |}{res}         62     7.11371    1.205954       5.73      10.18
+{txt}Interestrate {c |}{res}         62    .9145161    1.276149         .1       5.25
+{txt}{hline 13}{c +}{hline 57}
+{space 2}HousePrice {c |}{res}         62    221126.5    44465.13   161192.2     305899
+{txt}Numberofho~d {c |}{res}         62     34732.9    9995.772      16420      72460
+{txt}{space 1}RGDPEngland {c |}{res}         62    514733.4     37686.6     434718     569687
+{txt}Homelessro~e {c |}{res}         42    56631.67    7970.809      40735      73725
+{txt}{space 11}J {c |}{res}          0
+
+{com}. sum RGDPEngland
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{space 1}RGDPEngland {c |}{res}         62    514733.4     37686.6     434718     569687
+
+{com}. sum RGDPEngland, detail
+
+                        {txt}RGDP England
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}   434718         434718
+{txt} 5%    {res}   460105         458599
+{txt}10%    {res}   469606         458875       {txt}Obs         {res}         62
+{txt}25%    {res}   479979         460105       {txt}Sum of wgt. {res}         62
+
+{txt}50%    {res} 514190.5                      {txt}Mean          {res} 514733.4
+                        {txt}Largest       Std. dev.     {res}  37686.6
+{txt}75%    {res}   548600         568034
+{txt}90%    {res}   567396         568953       {txt}Variance      {res} 1.42e+09
+{txt}95%    {res}   568034         569472       {txt}Skewness      {res}-.0687774
+{txt}99%    {res}   569687         569687       {txt}Kurtosis      {res} 1.734457
+
+{com}. sum MinimumWage, detail
+
+                        {txt}Minimum Wage
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}     5.73           5.73
+{txt} 5%    {res}      5.8           5.73
+{txt}10%    {res}      5.8           5.73       {txt}Obs         {res}         62
+{txt}25%    {res}     6.19            5.8       {txt}Sum of wgt. {res}         62
+
+{txt}50%    {res}    6.825                      {txt}Mean          {res}  7.11371
+                        {txt}Largest       Std. dev.     {res} 1.205954
+{txt}75%    {res}      7.7           9.18
+{txt}90%    {res}     9.18          10.18       {txt}Variance      {res} 1.454325
+{txt}95%    {res}     9.18          10.18       {txt}Skewness      {res} .9518095
+{txt}99%    {res}    10.18          10.18       {txt}Kurtosis      {res} 3.107272
+
+{com}. hetregress Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}Fitting full model:
+{res}
+{txt}Iteration 0:{space 3}log likelihood = {res:-393.81672}  
+Iteration 1:{space 3}log likelihood = {res:-393.78856}  
+Iteration 2:{space 3}log likelihood = {res:-393.78854}  
+{res}
+{txt}Heteroskedastic linear regression{col 49}Number of obs     ={res}{col 69}        42
+{txt}ML estimation
+{col 49}Wald chi2({res}4{txt}){col 67}={res}{col 70}   277.48
+{txt}Log likelihood = {res}-393.7885{txt}{col 49}Prob > chi2{col 67}={res}{col 70}   0.0000
+
+{txt}{hline 28}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaverage{col 29}{c |} Coefficient{col 41}  Std. err.{col 53}      z{col 61}   P>|z|{col 69}     [95% con{col 82}f. interval]
+{hline 28}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}Homelessrolling5yearaverage {txt}{c |}
+{space 17}HousePrice {c |}{col 29}{res}{space 2} .2518411{col 41}{space 2} .0277985{col 52}{space 1}    9.06{col 61}{space 3}0.000{col 69}{space 4}  .197357{col 82}{space 3} .3063251
+{txt}{space 15}Interestrate {c |}{col 29}{res}{space 2} -5578.79{col 41}{space 2} 3245.306{col 52}{space 1}   -1.72{col 61}{space 3}0.086{col 69}{space 4}-11939.47{col 82}{space 3} 781.8934
+{txt}{space 1}NumberofhousesbuiltEngland {c |}{col 29}{res}{space 2} .0482705{col 41}{space 2} .1025549{col 52}{space 1}    0.47{col 61}{space 3}0.638{col 69}{space 4}-.1527334{col 82}{space 3} .2492744
+{txt}{space 16}RGDPEngland {c |}{col 29}{res}{space 2} -.027712{col 41}{space 2} .0341517{col 52}{space 1}   -0.81{col 61}{space 3}0.417{col 69}{space 4} -.094648{col 82}{space 3}  .039224
+{txt}{space 22}_cons {c |}{col 29}{res}{space 2} 18135.52{col 41}{space 2} 10778.51{col 52}{space 1}    1.68{col 61}{space 3}0.092{col 69}{space 4}-2989.975{col 82}{space 3} 39261.02
+{txt}{hline 28}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}lnsigma2                    {txt}{c |}
+{space 22}_cons {c |}{col 29}{res}{space 2} 15.91396{col 41}{space 2} .2182178{col 52}{space 1}   72.93{col 61}{space 3}0.000{col 69}{space 4} 15.48626{col 82}{space 3} 16.34166
+{txt}{hline 28}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+
+{com}. reg Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    61.11
+{txt}       Model {c |} {res} 2.2624e+09         4   565609684   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  342447122        37  9255327.61   {txt}R-squared       ={res}    0.8685
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8543
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3042.3
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yearaver~e{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 16}HousePrice {c |}{col 28}{res}{space 2} .2518411{col 40}{space 2} .0296173{col 51}{space 1}    8.50{col 60}{space 3}0.000{col 68}{space 4} .1918308{col 81}{space 3} .3118513
+{txt}{space 14}Interestrate {c |}{col 28}{res}{space 2} -5578.79{col 40}{space 2} 3457.639{col 51}{space 1}   -1.61{col 60}{space 3}0.115{col 68}{space 4}-12584.63{col 81}{space 3} 1427.052
+{txt}NumberofhousesbuiltEngland {c |}{col 28}{res}{space 2} .0482705{col 40}{space 2} .1092648{col 51}{space 1}    0.44{col 60}{space 3}0.661{col 68}{space 4}-.1731211{col 81}{space 3} .2696621
+{txt}{space 15}RGDPEngland {c |}{col 28}{res}{space 2} -.027712{col 40}{space 2} .0363861{col 51}{space 1}   -0.76{col 60}{space 3}0.451{col 68}{space 4}-.1014373{col 81}{space 3} .0460133
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2} 18135.52{col 40}{space 2} 11483.73{col 51}{space 1}    1.58{col 60}{space 3}0.123{col 68}{space 4}-5132.717{col 81}{space 3} 41403.76
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. hettest
+
+{txt}Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+{p 0 11 0}Variable:{space 1}{res:{txt:Fitted values of} {res:Homelessrolling5yearaverage}}{p_end}
+
+H0: Constant variance
+
+{ralign 11:chi2({res:1})} = {res}{ralign 6:0.00}
+{txt}{ralign 11:Prob > chi2} = {res}{ralign 6:0.9838}
+
+{com}. regress Homelesstotal HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        62
+{txt}{hline 13}{c +}{hline 34}   F(4, 57)        = {res}    43.90
+{txt}       Model {c |} {res} 7.2807e+09         4  1.8202e+09   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 2.3631e+09        57  41457234.1   {txt}R-squared       ={res}    0.7550
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7378
+{txt}       Total {c |} {res} 9.6438e+09        61   158094413   {txt}Root MSE        =   {res} 6438.7
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessto~l{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      t{col 46}   P>|t|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 2}HousePrice {c |}{col 14}{res}{space 2} .2282684{col 26}{space 2} .0373798{col 37}{space 1}    6.11{col 46}{space 3}0.000{col 54}{space 4} .1534166{col 67}{space 3} .3031203
+{txt}Interestrate {c |}{col 14}{res}{space 2}-1768.139{col 26}{space 2}  682.388{col 37}{space 1}   -2.59{col 46}{space 3}0.012{col 54}{space 4}-3134.597{col 67}{space 3}  -401.68
+{txt}Numberofho~d {c |}{col 14}{res}{space 2}-.0318452{col 26}{space 2} .1203815{col 37}{space 1}   -0.26{col 46}{space 3}0.792{col 54}{space 4}-.2729051{col 67}{space 3} .2092147
+{txt}{space 1}RGDPEngland {c |}{col 14}{res}{space 2} .0423177{col 26}{space 2}  .046707{col 37}{space 1}    0.91{col 46}{space 3}0.369{col 54}{space 4}-.0512114{col 67}{space 3} .1358469
+{txt}{space 7}_cons {c |}{col 14}{res}{space 2}-12538.39{col 26}{space 2} 16978.75{col 37}{space 1}   -0.74{col 46}{space 3}0.463{col 54}{space 4}-46537.74{col 67}{space 3} 21460.96
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. hettest
+
+{txt}Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+{p 0 11 0}Variable:{space 1}{res:{txt:Fitted values of} {res:Homelesstotal}}{p_end}
+
+H0: Constant variance
+
+{ralign 11:chi2({res:1})} = {res}{ralign 6:0.00}
+{txt}{ralign 11:Prob > chi2} = {res}{ralign 6:0.9512}
+
+{com}. reg Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    61.11
+{txt}       Model {c |} {res} 2.2624e+09         4   565609684   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  342447122        37  9255327.61   {txt}R-squared       ={res}    0.8685
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8543
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3042.3
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessro~e{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      t{col 46}   P>|t|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 2}HousePrice {c |}{col 14}{res}{space 2} .2518411{col 26}{space 2} .0296173{col 37}{space 1}    8.50{col 46}{space 3}0.000{col 54}{space 4} .1918308{col 67}{space 3} .3118513
+{txt}Interestrate {c |}{col 14}{res}{space 2} -5578.79{col 26}{space 2} 3457.639{col 37}{space 1}   -1.61{col 46}{space 3}0.115{col 54}{space 4}-12584.63{col 67}{space 3} 1427.052
+{txt}Numberofho~d {c |}{col 14}{res}{space 2} .0482705{col 26}{space 2} .1092648{col 37}{space 1}    0.44{col 46}{space 3}0.661{col 54}{space 4}-.1731211{col 67}{space 3} .2696621
+{txt}{space 1}RGDPEngland {c |}{col 14}{res}{space 2} -.027712{col 26}{space 2} .0363861{col 37}{space 1}   -0.76{col 46}{space 3}0.451{col 54}{space 4}-.1014373{col 67}{space 3} .0460133
+{txt}{space 7}_cons {c |}{col 14}{res}{space 2} 18135.52{col 26}{space 2} 11483.73{col 37}{space 1}    1.58{col 46}{space 3}0.123{col 54}{space 4}-5132.717{col 67}{space 3} 41403.76
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. estat bgodfrey
+{err}time variable not set, use {bf:tsset varname ...}
+{txt}{search r(111), local:r(111);}
+
+{com}. estat durbinalt
+{err}time variable not set, use {bf:tsset varname ...}
+{txt}{search r(111), local:r(111);}
+
+{com}. tsset Year
+{err}string variables not allowed in varlist;
+{bf}Year{sf} is a string variable
+{txt}{search r(109), local:r(109);}
+
+{com}. tsset J
+{err}string variables not allowed in varlist;
+{bf}J{sf} is a string variable
+{txt}{search r(109), local:r(109);}
+
+{com}. tsset
+{err}time variable not set, use {bf:tsset varname ...}
+{txt}{search r(111), local:r(111);}
+
+{com}. tsset Year 
+{err}string variables not allowed in varlist;
+{bf}Year{sf} is a string variable
+{txt}{search r(109), local:r(109);}
+
+{com}. tsset quarterly
+{err}variable {bf}quarterly{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. tsset MinimumWage
+{err}time variable must contain only integer values
+{txt}{search r(451), local:r(451);}
+
+{com}. dwstat
+{err}time variable not set, use {bf:tsset varname ...}
+{txt}{search r(111), local:r(111);}
+
+{com}. generate quarters=tq(2008q2)+_n+1
+
+. br
+
+. format %tq quarters
+
+. br
+
+. tsset quarters
+{res}
+{p 0 15 2}{txt:Time variable: }{res:quarters}{txt:, }{res:{bind:2008q4}}{txt: to }{res:{bind:2026q3}}{p_end}
+{txt}{col 9}Delta: {res}1 quarter
+
+{com}. estat bgodfrey
+
+{txt}Breusch–Godfrey LM test for autocorrelation
+{hline 13}{c TT}{hline 61}
+{col 5}lags({it:p}){col 14}{c |}{col 25}chi2{col 44}df{col 63}Prob > chi2
+{hline 13}{c +}{hline 61}
+{col 6}  1{col 14}{c |}{res}{col 20}     4.104{col 43}  1{col 63}  0.0428
+{txt}{hline 13}{c BT}{hline 61}
+{col 25}H0: no serial correlation
+
+{com}. reg Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    61.11
+{txt}       Model {c |} {res} 2.2624e+09         4   565609684   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  342447122        37  9255327.61   {txt}R-squared       ={res}    0.8685
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8543
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3042.3
+
+{txt}{hline 22}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yea~e{col 23}{c |} Coefficient{col 35}  Std. err.{col 47}      t{col 55}   P>|t|{col 63}     [95% con{col 76}f. interval]
+{hline 22}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 11}HousePrice {c |}{col 23}{res}{space 2} .2518411{col 35}{space 2} .0296173{col 46}{space 1}    8.50{col 55}{space 3}0.000{col 63}{space 4} .1918308{col 76}{space 3} .3118513
+{txt}{space 9}Interestrate {c |}{col 23}{res}{space 2} -5578.79{col 35}{space 2} 3457.639{col 46}{space 1}   -1.61{col 55}{space 3}0.115{col 63}{space 4}-12584.63{col 76}{space 3} 1427.052
+{txt}Numberofhousesbuilt~d {c |}{col 23}{res}{space 2} .0482705{col 35}{space 2} .1092648{col 46}{space 1}    0.44{col 55}{space 3}0.661{col 63}{space 4}-.1731211{col 76}{space 3} .2696621
+{txt}{space 10}RGDPEngland {c |}{col 23}{res}{space 2} -.027712{col 35}{space 2} .0363861{col 46}{space 1}   -0.76{col 55}{space 3}0.451{col 63}{space 4}-.1014373{col 76}{space 3} .0460133
+{txt}{space 16}_cons {c |}{col 23}{res}{space 2} 18135.52{col 35}{space 2} 11483.73{col 46}{space 1}    1.58{col 55}{space 3}0.123{col 63}{space 4}-5132.717{col 76}{space 3} 41403.76
+{txt}{hline 22}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. dwstat
+
+{txt}Durbin–Watson d-statistic({res}  5{txt},{res}    42{txt}) = {res} 1.254638
+
+{com}. estat bgodfrey
+
+{txt}Breusch–Godfrey LM test for autocorrelation
+{hline 13}{c TT}{hline 61}
+{col 5}lags({it:p}){col 14}{c |}{col 25}chi2{col 44}df{col 63}Prob > chi2
+{hline 13}{c +}{hline 61}
+{col 6}  1{col 14}{c |}{res}{col 20}     4.104{col 43}  1{col 63}  0.0428
+{txt}{hline 13}{c BT}{hline 61}
+{col 25}H0: no serial correlation
+
+{com}. prais 
+{err}last estimates not found
+{txt}{search r(301), local:r(301);}
+
+{com}. prais help
+{err}variable {bf}help{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. prais Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}Iteration 0:   rho = {res}0.0000
+{txt}Iteration 1:   rho = {res}0.2868
+{txt}Iteration 2:   rho = {res}0.3773
+{txt}Iteration 3:   rho = {res}0.4039
+{txt}Iteration 4:   rho = {res}0.4114
+{txt}Iteration 5:   rho = {res}0.4136
+{txt}Iteration 6:   rho = {res}0.4142
+{txt}Iteration 7:   rho = {res}0.4144
+{txt}Iteration 8:   rho = {res}0.4144
+{txt}Iteration 9:   rho = {res}0.4144
+{txt}Iteration 10:  rho = {res}0.4144
+{txt}Iteration 11:  rho = {res}0.4144
+{txt}Iteration 12:  rho = {res}0.4144
+
+{txt}Prais–Winsten AR(1) regression with iterated estimates
+
+      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    22.05
+{txt}       Model {c |} {res}  697166752         4   174291688   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  292439864        37  7903780.11   {txt}R-squared       ={res}    0.7045
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.6725
+{txt}       Total {c |} {res}  989606616        41  24136746.7   {txt}Root MSE        =   {res} 2811.4
+
+{txt}{hline 22}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yea~e{col 23}{c |} Coefficient{col 35}  Std. err.{col 47}      t{col 55}   P>|t|{col 63}     [95% con{col 76}f. interval]
+{hline 22}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 11}HousePrice {c |}{col 23}{res}{space 2} .2822951{col 35}{space 2} .0334513{col 46}{space 1}    8.44{col 55}{space 3}0.000{col 63}{space 4} .2145163{col 76}{space 3} .3500739
+{txt}{space 9}Interestrate {c |}{col 23}{res}{space 2}-2450.807{col 35}{space 2} 3731.964{col 46}{space 1}   -0.66{col 55}{space 3}0.515{col 63}{space 4}-10012.49{col 76}{space 3} 5110.871
+{txt}Numberofhousesbuilt~d {c |}{col 23}{res}{space 2}-.0311659{col 35}{space 2} .0955198{col 46}{space 1}   -0.33{col 55}{space 3}0.746{col 63}{space 4}-.2247073{col 76}{space 3} .1623755
+{txt}{space 10}RGDPEngland {c |}{col 23}{res}{space 2}-.0380921{col 35}{space 2} .0326896{col 46}{space 1}   -1.17{col 55}{space 3}0.251{col 63}{space 4}-.1043274{col 76}{space 3} .0281433
+{txt}{space 16}_cons {c |}{col 23}{res}{space 2} 18192.38{col 35}{space 2} 11426.11{col 46}{space 1}    1.59{col 55}{space 3}0.120{col 63}{space 4}-4959.115{col 76}{space 3} 41343.88
+{txt}{hline 22}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+                  rho {c |}  {res}  .414448
+{txt}{hline 22}{c BT}{hline 64}
+Durbin–Watson statistic (original)    = {res}1.254638
+{txt}Durbin–Watson statistic (transformed) = {res}1.991428
+
+{com}. br
+
+. prais Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland, conc
+{err}option {bf:conc} not allowed
+{txt}{search r(198), local:r(198);}
+
+{com}. prais Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland, corc
+
+{txt}Iteration 0:   rho = {res}0.0000
+{txt}Iteration 1:   rho = {res}0.2868
+{txt}Iteration 2:   rho = {res}0.3738
+{txt}Iteration 3:   rho = {res}0.3959
+{txt}Iteration 4:   rho = {res}0.4012
+{txt}Iteration 5:   rho = {res}0.4025
+{txt}Iteration 6:   rho = {res}0.4028
+{txt}Iteration 7:   rho = {res}0.4029
+{txt}Iteration 8:   rho = {res}0.4029
+{txt}Iteration 9:   rho = {res}0.4029
+{txt}Iteration 10:  rho = {res}0.4029
+
+{txt}Cochrane–Orcutt AR(1) regression with iterated estimates
+
+      Source {c |}       SS           df       MS      Number of obs   ={res}        41
+{txt}{hline 13}{c +}{hline 34}   F(4, 36)        = {res}    28.59
+{txt}       Model {c |} {res}  765096489         4   191274122   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  240873590        36  6690933.04   {txt}R-squared       ={res}    0.7606
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7340
+{txt}       Total {c |} {res} 1.0060e+09        40    25149252   {txt}Root MSE        =   {res} 2586.7
+
+{txt}{hline 22}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yea~e{col 23}{c |} Coefficient{col 35}  Std. err.{col 47}      t{col 55}   P>|t|{col 63}     [95% con{col 76}f. interval]
+{hline 22}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 11}HousePrice {c |}{col 23}{res}{space 2} .2695335{col 35}{space 2} .0308172{col 46}{space 1}    8.75{col 55}{space 3}0.000{col 63}{space 4} .2070333{col 76}{space 3} .3320337
+{txt}{space 9}Interestrate {c |}{col 23}{res}{space 2}-2146.871{col 35}{space 2} 3424.146{col 46}{space 1}   -0.63{col 55}{space 3}0.535{col 63}{space 4}-9091.362{col 76}{space 3}  4797.62
+{txt}Numberofhousesbuilt~d {c |}{col 23}{res}{space 2}-.0123609{col 35}{space 2} .0884121{col 46}{space 1}   -0.14{col 55}{space 3}0.890{col 63}{space 4}-.1916689{col 76}{space 3} .1669471
+{txt}{space 10}RGDPEngland {c |}{col 23}{res}{space 2}-.0485169{col 35}{space 2}    .0304{col 46}{space 1}   -1.60{col 55}{space 3}0.119{col 63}{space 4} -.110171{col 76}{space 3} .0131372
+{txt}{space 16}_cons {c |}{col 23}{res}{space 2}  25934.4{col 35}{space 2} 10841.54{col 46}{space 1}    2.39{col 55}{space 3}0.022{col 63}{space 4} 3946.732{col 76}{space 3} 47922.06
+{txt}{hline 22}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+                  rho {c |}  {res}  .402921
+{txt}{hline 22}{c BT}{hline 64}
+Durbin–Watson statistic (original)    = {res}1.254638
+{txt}Durbin–Watson statistic (transformed) = {res}2.255829
+
+{com}. dfuller
+{err}varlist required
+{txt}{search r(100), local:r(100);}
+
+{com}. dfuller Homelessrolling5yearaverage
+
+{txt}Dickey–Fuller test for unit root{col 44}Number of obs  = {res}{ralign 2:41}
+{txt}Variable: {res}Homelessrollin~e{txt}{col 44}Number of lags = {res}{ralign 2:0}
+
+{txt}H0: Random walk without drift, d = 0
+
+{col 40}Dickey–Fuller
+{col 20}Test{col 30}{hline 8} critical value {hline 9}
+              statistic           1%           5%          10%
+{hline 62}
+ Z(t)       {res}     -1.184       -3.641       -2.955       -2.611
+{txt}{hline 62}
+MacKinnon approximate {it:p}-value for Z(t) = {res}0.6804{txt}.
+
+{com}. dfuller Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+{err}too many variables specified
+{txt}{search r(103), local:r(103);}
+
+{com}. dfuller Homelessrolling5yearaverage HousePrice
+{err}too many variables specified
+{txt}{search r(103), local:r(103);}
+
+{com}. dfuller Homelessrolling5yearaverage
+
+{txt}Dickey–Fuller test for unit root{col 44}Number of obs  = {res}{ralign 2:41}
+{txt}Variable: {res}Homelessrollin~e{txt}{col 44}Number of lags = {res}{ralign 2:0}
+
+{txt}H0: Random walk without drift, d = 0
+
+{col 40}Dickey–Fuller
+{col 20}Test{col 30}{hline 8} critical value {hline 9}
+              statistic           1%           5%          10%
+{hline 62}
+ Z(t)       {res}     -1.184       -3.641       -2.955       -2.611
+{txt}{hline 62}
+MacKinnon approximate {it:p}-value for Z(t) = {res}0.6804{txt}.
+
+{com}. dfuller HousePrice
+
+{txt}Dickey–Fuller test for unit root{col 44}Number of obs  = {res}{ralign 2:61}
+{txt}Variable: {res}HousePrice{txt}{col 44}Number of lags = {res}{ralign 2:0}
+
+{txt}H0: Random walk without drift, d = 0
+
+{col 40}Dickey–Fuller
+{col 20}Test{col 30}{hline 8} critical value {hline 9}
+              statistic           1%           5%          10%
+{hline 62}
+ Z(t)       {res}      1.726       -3.565       -2.921       -2.596
+{txt}{hline 62}
+MacKinnon approximate {it:p}-value for Z(t) = {res}0.9982{txt}.
+
+{com}. vif
+{err}not appropriate after regress, nocons;
+use option uncentered to get uncentered VIFs
+{txt}{search r(301), local:r(301);}
+
+{com}. prais Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland, corc
+
+{txt}Iteration 0:   rho = {res}0.0000
+{txt}Iteration 1:   rho = {res}0.2868
+{txt}Iteration 2:   rho = {res}0.3738
+{txt}Iteration 3:   rho = {res}0.3959
+{txt}Iteration 4:   rho = {res}0.4012
+{txt}Iteration 5:   rho = {res}0.4025
+{txt}Iteration 6:   rho = {res}0.4028
+{txt}Iteration 7:   rho = {res}0.4029
+{txt}Iteration 8:   rho = {res}0.4029
+{txt}Iteration 9:   rho = {res}0.4029
+{txt}Iteration 10:  rho = {res}0.4029
+
+{txt}Cochrane–Orcutt AR(1) regression with iterated estimates
+
+      Source {c |}       SS           df       MS      Number of obs   ={res}        41
+{txt}{hline 13}{c +}{hline 34}   F(4, 36)        = {res}    28.59
+{txt}       Model {c |} {res}  765096489         4   191274122   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  240873590        36  6690933.04   {txt}R-squared       ={res}    0.7606
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.7340
+{txt}       Total {c |} {res} 1.0060e+09        40    25149252   {txt}Root MSE        =   {res} 2586.7
+
+{txt}{hline 22}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yea~e{col 23}{c |} Coefficient{col 35}  Std. err.{col 47}      t{col 55}   P>|t|{col 63}     [95% con{col 76}f. interval]
+{hline 22}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 11}HousePrice {c |}{col 23}{res}{space 2} .2695335{col 35}{space 2} .0308172{col 46}{space 1}    8.75{col 55}{space 3}0.000{col 63}{space 4} .2070333{col 76}{space 3} .3320337
+{txt}{space 9}Interestrate {c |}{col 23}{res}{space 2}-2146.871{col 35}{space 2} 3424.146{col 46}{space 1}   -0.63{col 55}{space 3}0.535{col 63}{space 4}-9091.362{col 76}{space 3}  4797.62
+{txt}Numberofhousesbuilt~d {c |}{col 23}{res}{space 2}-.0123609{col 35}{space 2} .0884121{col 46}{space 1}   -0.14{col 55}{space 3}0.890{col 63}{space 4}-.1916689{col 76}{space 3} .1669471
+{txt}{space 10}RGDPEngland {c |}{col 23}{res}{space 2}-.0485169{col 35}{space 2}    .0304{col 46}{space 1}   -1.60{col 55}{space 3}0.119{col 63}{space 4} -.110171{col 76}{space 3} .0131372
+{txt}{space 16}_cons {c |}{col 23}{res}{space 2}  25934.4{col 35}{space 2} 10841.54{col 46}{space 1}    2.39{col 55}{space 3}0.022{col 63}{space 4} 3946.732{col 76}{space 3} 47922.06
+{txt}{hline 22}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+                  rho {c |}  {res}  .402921
+{txt}{hline 22}{c BT}{hline 64}
+Durbin–Watson statistic (original)    = {res}1.254638
+{txt}Durbin–Watson statistic (transformed) = {res}2.255829
+
+{com}. 
+. vif
+{err}not appropriate after regress, nocons;
+use option uncentered to get uncentered VIFs
+{txt}{search r(301), local:r(301);}
+
+{com}. reg Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    61.11
+{txt}       Model {c |} {res} 2.2624e+09         4   565609684   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  342447122        37  9255327.61   {txt}R-squared       ={res}    0.8685
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8543
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3042.3
+
+{txt}{hline 22}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yea~e{col 23}{c |} Coefficient{col 35}  Std. err.{col 47}      t{col 55}   P>|t|{col 63}     [95% con{col 76}f. interval]
+{hline 22}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 11}HousePrice {c |}{col 23}{res}{space 2} .2518411{col 35}{space 2} .0296173{col 46}{space 1}    8.50{col 55}{space 3}0.000{col 63}{space 4} .1918308{col 76}{space 3} .3118513
+{txt}{space 9}Interestrate {c |}{col 23}{res}{space 2} -5578.79{col 35}{space 2} 3457.639{col 46}{space 1}   -1.61{col 55}{space 3}0.115{col 63}{space 4}-12584.63{col 76}{space 3} 1427.052
+{txt}Numberofhousesbuilt~d {c |}{col 23}{res}{space 2} .0482705{col 35}{space 2} .1092648{col 46}{space 1}    0.44{col 55}{space 3}0.661{col 63}{space 4}-.1731211{col 76}{space 3} .2696621
+{txt}{space 10}RGDPEngland {c |}{col 23}{res}{space 2} -.027712{col 35}{space 2} .0363861{col 46}{space 1}   -0.76{col 55}{space 3}0.451{col 63}{space 4}-.1014373{col 76}{space 3} .0460133
+{txt}{space 16}_cons {c |}{col 23}{res}{space 2} 18135.52{col 35}{space 2} 11483.73{col 46}{space 1}    1.58{col 55}{space 3}0.123{col 63}{space 4}-5132.717{col 76}{space 3} 41403.76
+{txt}{hline 22}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. reg Homelessrolling5yearaverage HousePrice Interestrate NumberofhousesbuiltEngland RGDPEngland, star
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}        42
+{txt}{hline 13}{c +}{hline 34}   F(4, 37)        = {res}    61.11
+{txt}       Model {c |} {res} 2.2624e+09         4   565609684   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  342447122        37  9255327.61   {txt}R-squared       ={res}    0.8685
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.8543
+{txt}       Total {c |} {res} 2.6049e+09        41  63533801.4   {txt}Root MSE        =   {res} 3042.3
+
+{txt}{hline 22}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}Homelessrolling5yea~e{col 23}{c |} Coefficient{col 35}  Std. err.{col 47}      t{col 55}   P>|t|{col 63}     [95% con{col 76}f. interval]
+{hline 22}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 11}HousePrice {c |}{col 23}{res}{space 2} .2518411{col 35}{space 2} .0296173{col 46}{space 1}    8.50{col 55}{space 3}0.000{col 63}{space 4} .1918308{col 76}{space 3} .3118513
+{txt}{space 9}Interestrate {c |}{col 23}{res}{space 2} -5578.79{col 35}{space 2} 3457.639{col 46}{space 1}   -1.61{col 55}{space 3}0.115{col 63}{space 4}-12584.63{col 76}{space 3} 1427.052
+{txt}Numberofhousesbuilt~d {c |}{col 23}{res}{space 2} .0482705{col 35}{space 2} .1092648{col 46}{space 1}    0.44{col 55}{space 3}0.661{col 63}{space 4}-.1731211{col 76}{space 3} .2696621
+{txt}{space 10}RGDPEngland {c |}{col 23}{res}{space 2} -.027712{col 35}{space 2} .0363861{col 46}{space 1}   -0.76{col 55}{space 3}0.451{col 63}{space 4}-.1014373{col 76}{space 3} .0460133
+{txt}{space 16}_cons {c |}{col 23}{res}{space 2} 18135.52{col 35}{space 2} 11483.73{col 46}{space 1}    1.58{col 55}{space 3}0.123{col 63}{space 4}-5132.717{col 76}{space 3} 41403.76
+{txt}{hline 22}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. graph twoway (lfitci HousePrice Homelessrolling5yearaverage) (scatter HousePrice Homelessrolling5yearaverage)
+{res}
+{com}. 
+. 
+. {res}{com}exit, clear
